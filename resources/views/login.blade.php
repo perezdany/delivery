@@ -109,9 +109,16 @@
                                         <a href="auth-reset-password.html" class="text-right f-w-600 text-inverse"> Mot de passe oublié?</a>
                                     </div>
                                 </div>
+                                <div class="row m-t-25 text-left">
+                                    <div class="col-sm-7 col-xs-12">
+                                       <p><a href="login_admin" class="btn btn-round btn-success"><i class="ti-user"></i>Administration</a>
+                                    </div>
+                                   
+                                </div>
                                 <div class="row m-t-30">
                                     <div class="col-md-12">
-                                        <button type="submit" class="btn btn-primary btn-md btn-block waves-effect text-center m-b-20">Connexion</button>
+                                        <button type="submit" 
+                                        class="btn btn-primary btn-md btn-block waves-effect text-center m-b-20">Connexion</button>
                                     </div>
                                 </div>
                                 <hr/>

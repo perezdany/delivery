@@ -22,7 +22,8 @@ class User extends Authenticatable
 
     public $timestamps = true;
     protected $fillable = [
-      'login', 'password', 'email', 'nom_prenoms', 'remember_token'
+      'login', 'password', 'email', 'user_nom_prenoms', 'active',
+      'user_tel', 'remember_token', 'id_admin'
     ];
 
     /**

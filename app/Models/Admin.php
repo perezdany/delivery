@@ -12,16 +12,19 @@ class Admin extends Authenticatable
 {
     //
 
-     protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
     public $timestamps = true;
     protected $fillable = [
         'login', 
-        'password', 'email', 
+        'password',
+        'email', 
         'nom_prenoms', 
-        'active', 'remember_token'
+        'active', 
+        'remember_token',
+    ];
+
+    
+    protected $hidden = [
+        'password',
+        'remember_token',
     ];
 }

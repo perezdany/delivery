@@ -21,6 +21,7 @@ class DeliverController extends Controller
             $customer = Customer::create(
                 [
                     'nom' => $request->nom, 'email' => $request->email, 'telephone' => $request->telephone,
+                    'id_user' => auth()->user()->id,
                 ]
             );
 
@@ -50,7 +51,7 @@ class DeliverController extends Controller
     {
         $get = DB::table('deliveries')
             ->join('customers', 'deliveries.id_customer', '=', 'customers.id')
-            ->where('state', 0)->where('id_user', auth()->user()->id)
+            ->where('deliveries.state', 0)->where('deliveries.id_user', auth()->user()->id)
             ->get(['deliveries.*', 'customers.nom']);
         return $get;
     }
@@ -62,5 +63,38 @@ class DeliverController extends Controller
             //->where('state', 0)->where('id_user', auth()->user()->id)
             ->get(['deliveries.*', 'customers.nom']);
         return $get;
+    }
+
+    public function DeleteDelivery(Request $request)
+    {
+        $v = DB::table('deliveries')->where('id', $request->id)->get();
+
+        //SI LA LIVRAISON EST VALIDEE ON PEUT LA SUPPRIMER
+        
+        foreach($v as $v)
+        {
+            if($v->state == 0)
+            {
+                //ON PEUT SUPPRIMER
+                Delivery::destroy($request->id);
+                return back()->with('success', 'Elément supprimé');
+
+            }
+            else
+            {
+                return back()->with('error', 'Vous ne pouvez pas supprimer cet élément, car la livraison est déja validée et enregistrée');
+            }
+        }
+
+        /* $findit = Suivicommercial::find($id);
+        if(! $findit)
+        {
+            return response()->json([
+                'error' => 'Impossible de retrouver l\'élément'
+            ], 404);
+        }
+        $findit->delete();
+        return response($findit);//->json('Modification effectuée');;*/
+    
     }
 }

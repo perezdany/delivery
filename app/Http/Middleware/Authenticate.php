@@ -23,7 +23,7 @@ class Authenticate extends MiddlewareAuthenticate
         foreach ($guards as $guard) {
             switch ($guard) {
                 case 'admin':
-                    throw new AuthenticationException(redirectTo: route('login'));
+                    throw new AuthenticationException(redirectTo: route('loginadmin'));
                     break;
                 default:
                     throw new AuthenticationException(redirectTo: route('login'));

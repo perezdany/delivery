@@ -29,6 +29,8 @@ new class extends Component
     public $date_filter = "";
     public $first_date = "";
     public $last_date = "";
+    public $search = "";
+    public $etat = "";
 
     public function editmodal(Delivery $delivery)
     {
@@ -38,6 +40,11 @@ new class extends Component
         $this->editOldValues = $this->editDelivery; //Mettre les valeurs ancienne dedans
 
         $this->dispatch('editmodal');
+    }
+
+    public function close()
+    {
+        $this->reset();
     }
 
     public function updateDelivery()
@@ -52,6 +59,7 @@ new class extends Component
                 $customer = Customer::create(
                     [
                         'nom' => $this->nom, 'email' => $this->email, 'telephone' => $this->telephone,
+                        'id_user' => auth()->user()->id,
                     ]
                 );
 
@@ -119,9 +127,26 @@ new class extends Component
             $livraisonQuery->where("date_deliv", $this->user_filter);
         }
 
+         if($this->etat != "")
+        {
+            $livraisonQuery->where("state", $this->etat);
+        }
+
         if($this->first_date != "" AND $this->last_date != "")
         {
-            $livraisonQuery->where("date_deliv", $this->user_filter);
+            //dd($this->first_date."   ".$this->last_date);
+            $livraisonQuery->where("date_deliv", ">=", $this->first_date)->where("date_deliv", "=<", $this->last_date);
+        }
+
+        if($this->search != "")
+        {
+            $livraisonQuery->where("address_deliv", "LIKE", "%".$this->search."%")
+            ->orwhere("tel_destinataire", "LIKE", "%".$this->search."%")
+            ->orwhere("amount", "LIKE", "%".$this->search."%")
+            ->orwhere("user_nom_prenoms", "LIKE", "%".$this->search."%")
+            ->orwhere("nom", "LIKE", "%".$this->search."%")
+            ->orwhere("email", "LIKE", "%".$this->search."%")
+            ->orwhere("telephone", "LIKE", "%".$this->search."%");
         }
 
         return view('components.livraisons.index', 

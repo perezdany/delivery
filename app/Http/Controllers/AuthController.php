@@ -85,6 +85,7 @@ class AuthController extends Controller
 
     public function Logout(Request $request)
     {
+        //dd('ici');
         Auth::logout();
     
         $request->session()->invalidate();
@@ -92,7 +93,7 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         //dd(session('pseudo'));
-        return  redirect()->route('login');
+        return  redirect()->route('home');
     }
     
 }

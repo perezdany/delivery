@@ -20,6 +20,7 @@ class RedirectIfAuthenticated extends MiddlewareRedirectIfAuthenticated
          $guards = empty($guards) ? [null] : $guards;
 
         foreach ($guards as $guard) {
+            //dd(Auth::guard($guard));
             if (Auth::guard($guard)->check()) {
                 switch ($guard) {
                     case 'admin':

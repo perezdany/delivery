@@ -9,6 +9,6 @@ class Customer extends Model
     //
     public $timestamps = true;
     protected $fillable = [
-        'nom', 'email', 'telephone',
+        'nom', 'email', 'telephone', 'id_user'
     ];
 }

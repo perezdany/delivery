@@ -50,7 +50,7 @@
         <div class="pcoded-overlay-box"></div>
         <div class="pcoded-container navbar-wrapper">
 
-           @include('layouts/components/header')
+           @include('layouts/components/admin_header')
 
             <div class="pcoded-main-container">
                 <div class="pcoded-wrapper">

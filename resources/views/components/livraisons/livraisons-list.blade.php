@@ -7,7 +7,7 @@
                     <div class="page-header-title">
                         <i class="icofont icofont-table bg-c-blue"></i>
                         <div class="d-inline">
-                            <a href=""><h4>Livraisons<span class="ti-loop" ></span></h4></a>
+                            <a href="livraisons"><h4>Livraisons<span class="ti-loop" ></span></h4></a>
                           
                         </div>
                     </div>
@@ -36,17 +36,18 @@
                             $get = DB::table('users')->get();
                             @endphp
                             @foreach($get as $key => $user)
-                                <option value="{{$user->id}}">{{$user->nom_prenoms}}</option>
+                                <option value="{{$user->id}}">{{$user->user_nom_prenoms}}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-md-6 col-xl-3 form-group">
-
                         <input type="date" class="form-control" wire:model.live.debounce.250ms="date_filter">
                     </div>
                     <div class="col-md-6 col-xl-3 form-group">
-                        
-                        <input type="text" class="form-control" placeholder="Recherher">
+                        <select type="text" class="form-control" wire:model.live.debounce.250ms="etat">
+                            <option value="0">En cours</option>
+                            <option value="1">Validé</option>
+                        </select>
                     </div>
                 
                     
@@ -58,16 +59,16 @@
                 <br> Filtrer par période:
                 <form class="row">
                         
-                  
                     <div class="col-md-6 col-xl-3 form-group">
-
                         <input type="date" class="form-control" wire:model.live.debounce.250ms="first_date">
                     </div>
                     <div class="col-md-6 col-xl-3 form-group">
-                        
-                          <input type="date" class="form-control" wire:model.live.debounce.250ms="last_date">
+                        <input type="date" class="form-control" wire:model.live.debounce.250ms="last_date">
                     </div>
-                
+                    <div class="col-md-6 col-xl-3 form-group">
+                        <input type="text" class="form-control" placeholder="Recherher"
+                         wire:model.live.debounce.250ms="search">
+                    </div>
                     
                 </form>
                 
@@ -114,7 +115,7 @@
                                         @endif                                    
                                     </td>
                                     <td>{{$livraison->nom}}</td>
-                                    <td>{{$livraison->nom_prenoms}}</td>
+                                    <td>{{$livraison->user_nom_prenoms}}</td>
                                     <td>
                                         <div class="row">
                                             <div class="col-sm-6">
@@ -126,6 +127,47 @@
                                                 </button>
                                             </div>
                                             <div class="col-sm-6">
+                                                <button class="btn btn-danger" 
+                                                data-toggle="modal" data-target="#delete{{$livraison->id}}">
+                                                <b><i class="ti ti-trash"></i></b></button>
+                                                <div class="modal fade" id="delete{{$livraison->id}}"  wire:ignore.self  role="dialog" aria-hidden="true" >
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                        <div class="modal-header">
+                                                        <h4 class="modal-title">ATTENTION <!--<ion-icon name="warning-outline" ></ion-icon>--></h4>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <!--begin::Form-->
+                                                            <form method="post" action="deletelivraison">
+                                                                <!--begin::Body-->
+                                                                @csrf
+                                                                <label style="text-align:center; color:red">Voulez vous vraiment supprimer cette livraision ?</label>
+                                                                <input type="text" class="form-control" value="{{$livraison->id}}" wire-model="id" 
+                                                                name="id" id="{{$livraison->id}}" style="display:none;">
+
+                                                                <!--end::Body-->
+                                                                <!--begin::Footer delete($type->id)  wire:click="confirmDelete(' $type->nom_prenoms ', '$type->id' )"data-toggle="modal" data-target="#delete(user->id)"-->
+                                                                <div class=" row modal-footer justify-content-between" style="aling:center">
+                                                                
+                                                                <button type="button" wire:click="close" class="btn btn-danger btn-lg col-md-3" data-dismiss="modal">NON</button>
+                                                        
+                                                                <button type="submit"  class="btn btn-success btn-lg col-md-3">OUi</button>
+                                                                        
+                                                                    
+                                                                </div>
+                                                                <!--end::Footer-->
+                                                            </form>
+                                                            <!--end::Form-->
+                                                        </div> 
+                                                        </div>
+                                                        <!-- /.modal-content -->
+                                                    </div>
+                                                    <!-- /.modal-dialog -->
+                                                </div>    
+                                                <!-- /.modal -->
+                                            
                                             </div>
                                         </div>
                                     </td>

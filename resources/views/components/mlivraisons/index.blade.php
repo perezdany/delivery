@@ -1,6 +1,7 @@
 <div>
     {{-- Be present above all else. - Naval Ravikant --}}
-
+    @include("components.mlivraisons.edit")
+    @include("components.mlivraisons.add")
     @include("components.mlivraisons.own_deliveries")
 
 
@@ -53,6 +54,19 @@
                 position: 'top-end',
                 icon: "success",
                 toast: true,
+                title: "Élément ajouté avec succès!",
+                showCancelButton: false,
+                timer: 3000,
+                })
+
+              
+            })
+
+            @this.on('showSuccessMessage', (event)=>{
+                Swal.fire({
+                position: 'top-end',
+                icon: "success",
+                toast: true,
                 title: "Opération effectuée avec succès!",
                 showCancelButton: false,
                 timer: 3000,
@@ -61,6 +75,7 @@
               
             })
 
+            
             @this.on('closeAddModal', (event)=>{
                 $("#addModal").modal(
                     "hide"

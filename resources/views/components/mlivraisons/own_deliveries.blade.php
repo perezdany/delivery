@@ -5,9 +5,9 @@
             <div class="row align-items-end">
                 <div class="col-lg-8">
                     <div class="page-header-title">
-                        <i class="icofont icofont-table bg-c-blue"></i>
+                       <i class="btn btn-primary ti ti-plus" wire:click="addmodal" ></i>
                         <div class="d-inline">
-                            <h4>Mes Livraisons</h4>
+                            <a href="mydeliveries"><h4>Mes Livraisons<span class="ti-loop" ></span></h4></a>
                           
                         </div>
                     </div>
@@ -18,25 +18,49 @@
             </div>
             <div class="align-items-end">
                 <br> Filtrer par:
+               <form class="row">
+                        
+                    <div class="col-md-6 col-xl-3 form-group">
+                        <select type="text" class="form-control" wire:model.live.debounce.250ms="desti">
+                            @php
+                            $get = DB::table('customers')->get();
+                            @endphp
+                            <option>--Clients--</option>
+                            @foreach($get as $key => $destinataire)
+                                <option value="{{$destinataire->id}}">{{$destinataire->nom}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                   
+                    <div class="col-md-6 col-xl-3 form-group">
+                        <input type="date" class="form-control" wire:model.live.debounce.250ms="date_filter">
+                    </div>
+                    <div class="col-md-6 col-xl-3 form-group">
+                        <select type="text" class="form-control" wire:model.live.debounce.250ms="etat">
+                            <option value="0">En cours</option>
+                            <option value="1">Validé</option>
+                        </select>
+                    </div>
+                
+                    
+                </form>
+                
+            </div>
+
+            <div class="align-items-end">
+                <br> Filtrer par période:
                 <form class="row">
                         
                     <div class="col-md-6 col-xl-3 form-group">
-
-                        <input type="text" class="form-control" placeholder="test">
+                        <input type="date" class="form-control" wire:model.live.debounce.250ms="first_date">
                     </div>
                     <div class="col-md-6 col-xl-3 form-group">
-
-                        <input type="text" class="form-control" placeholder="test">
+                        <input type="date" class="form-control" wire:model.live.debounce.250ms="last_date">
                     </div>
                     <div class="col-md-6 col-xl-3 form-group">
-
-                        <input type="text" class="form-control" placeholder="test">
+                        <input type="text" class="form-control" placeholder="Recherher"
+                         wire:model.live.debounce.250ms="search">
                     </div>
-                    <div class="col-md-6 col-xl-3 form-group">
-
-                        <input type="text" class="form-control" placeholder="test">
-                    </div>
-                
                     
                 </form>
                 
@@ -64,7 +88,7 @@
                                 <th>Montant</th>
                                 <th>État</th>
                                 <th>Client</th>
-                                <th>Par</th>
+                              
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -83,33 +107,14 @@
                                         @endif                                    
                                     </td>
                                     <td>{{$livraison->nom}}</td>
-                                    <td>{{$livraison->nom_prenoms}}</td>
+                                    
                                     <td>
                                         <!-- Button trigger modal -->
-                                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                                        <button type="button" class="btn btn-primary" 
+                                        data-toggle="modal" wire:click="editmodal({{$livraison->id}})" 
+                                        >
                                         <span class="icofont icofont-edit"></span>
                                         </button>
-
-                                        <!-- Modal -->
-                                        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog" role="document">
-                                            <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body">
-                                                ...
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                                                <button type="button" class="btn btn-primary">Save changes</button>
-                                            </div>
-                                            </div>
-                                        </div>
-                                        </div>
                                     </td>
                                 </tr>
                             @empty

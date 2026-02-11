@@ -61,7 +61,7 @@
                     </a>
                     <ul class="show-notification profile-notification">
                         <li>
-                            <a href="#!">
+                            <a href="profile">
                                 <i class="ti-user"></i> Mon compte
                             </a>
                         </li>

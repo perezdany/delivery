@@ -2,7 +2,9 @@
 
 @php
     use App\Http\Controllers\DeliverController;
-    $delivercontroller =  new DeliverController();                                           
+    use App\Http\Controllers\Calculator;
+    $delivercontroller =  new DeliverController();   
+    $calculator = new Calculator();                                        
 @endphp
 @section('content')
     <div class="pcoded-inner-content">
@@ -16,8 +18,11 @@
                             <div class="card widget-card-1">
                                 <div class="card-block-small">
                                     <i class="icofont icofont-info bg-c-blue card1-icon"></i>
-                                    <span class="text-c-blue f-w-600">Livraisons du jours</span>
-                                    <h4>1000 f cfa</h4>
+                                    <span class="text-c-blue f-w-600">Livraisons du jours (F CFA)</span>
+                                    @php
+                                        $liv_jour = $calculator->DelivDayAmount();
+                                    @endphp
+                                    <h4>{{$liv_jour}}</h4>
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
                                             <i class="text-c-pink f-16 icofont icofont-calendar m-r-10"></i><a>Plus de détails</a>
@@ -33,7 +38,11 @@
                                 <div class="card-block-small">
                                     <i class="icofont icofont-ui-home bg-c-pink card1-icon"></i>
                                     <span class="text-c-pink f-w-600">Livraisons En Cours</span>
-                                    <h4>$23,589</h4>
+                                    @php
+                                        $liv_en_cour = $calculator->CountInProgressDeliv();
+                                    @endphp
+                                    <h4>{{$liv_en_cour}}</h4>
+                                   
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
                                             <i class="text-c-blue f-16 icofont icofont-warning m-r-10"></i>Dernières 24 heures
@@ -49,7 +58,10 @@
                                 <div class="card-block-small">
                                     <i class="icofont icofont-warning-alt bg-c-green card1-icon"></i>
                                     <span class="text-c-green f-w-600">Utilisateurs</span>
-                                    <h4>45</h4>
+                                    @php
+                                        $total_user = $calculator->CountUser();
+                                    @endphp
+                                    <h4>{{$total_user}}</h4>
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
                                             <i class="text-c-green f-16 icofont icofont-tag m-r-10"></i>information du (date-heure)
@@ -65,7 +77,10 @@
                                 <div class="card-block-small">
                                     <i class="icofont icofont-users bg-c-yellow card1-icon"></i>
                                     <span class="text-c-yellow f-w-600">Clients</span>
-                                    <h4>+562</h4>
+                                    @php
+                                        $total_customer = $calculator->CountCustomer();
+                                    @endphp
+                                    <h4>{{$total_customer}}</h4>
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
                                             <i class="text-c-yellow f-16 icofont icofont-refresh m-r-10"></i>information du (date-heure)

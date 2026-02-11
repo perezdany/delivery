@@ -2,6 +2,8 @@
 
 @php
     use App\Http\Controllers\DeliverController;
+    use App\Http\Controllers\Calculator;
+    $calculator =  new Calculator();
     $delivercontroller =  new DeliverController();                                           
 @endphp
 @section('content')
@@ -19,10 +21,14 @@
                                 <div class="card-block-small">
                                     <i class="icofont icofont-info bg-c-blue card1-icon"></i>
                                     <span class="text-c-blue f-w-600">Livraisons du jours</span>
-                                    <h4>1000 f cfa</h4>
+                                    @php
+                                        $v = $calculator->AmountMyDeliInProgress();
+                                    @endphp
+                                    <h4>{{$v}}</h4>
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
-                                            <i class="text-c-pink f-16 icofont icofont-calendar m-r-10"></i><a>Plus de détails</a>
+                                            <a href="ondaydeli"><i class="text-c-pink f-16 icofont icofont-calendar m-r-10">
+                                            </i>Détails</a>
                                         </span>
                                     </div>
                                 </div>
@@ -35,10 +41,14 @@
                                 <div class="card-block-small">
                                     <i class="icofont icofont-ui-home bg-c-pink card1-icon"></i>
                                     <span class="text-c-pink f-w-600">Livraisons En Cours</span>
-                                    <h4>$23,589</h4>
+                                    @php
+                                        $v = $calculator->CountMyDeliInProgress();
+                                    @endphp
+                                    <h4>{{$v}}</h4>
                                     <div>
                                         <span class="f-left m-t-10 text-muted">
-                                            <i class="text-c-blue f-16 icofont icofont-warning m-r-10"></i>Dernières 24 heures
+                                            <a href="mydeliveries"><i class="text-c-blue f-16 icofont icofont-warning m-r-10">
+                                            </i>Détails</a>
                                         </span>
                                     </div>
                                 </div>
@@ -125,6 +135,7 @@
                         <div class="col-sm-8">
                             <div class="card">
                             <div class="card-block">
+                            <h4 class="sub-title">Enregistrer une livraison</h4>
                             <form method="POST" action="add_deliv">
                                 @csrf
                                 <div class="form-group row">
