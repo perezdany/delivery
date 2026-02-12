@@ -12,17 +12,20 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-/*Route::get('/', function () {
-    return view('welcome');
-});*/
-
-/*Route::get('login', function () {
-    return view('login');
-})->name('login');*/
-
-//Route::post('go_login', [AuthController::class, 'DoLogin']);
-
+//MOT DE PASSE OUBLIÉ
+Route::get('admin-reset-password', function () {
+    return view('admin_reset_pass');
+});
  
+Route::get('user-reset-password', function () {
+    return view('user_reset_pass');
+});
+ 
+
+Route::post('get_mail', [AuthController::class, 'ResetAdminPass']);
+
+Route::post('get_tel', [AuthController::class, 'ResetUserPass']);
+
 
                     /*ADMIN*/
 Route::middleware(['auth:admin'])->group(function(){
@@ -97,6 +100,9 @@ Route::middleware(['guest:admin'])->group(function(){
     })->name('loginadmin');
 
     Route::post('go_login_admin', [AuthController::class, 'DoLogin']);
+    
+
+    
 
 });
 

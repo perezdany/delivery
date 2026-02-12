@@ -87,7 +87,7 @@
             </div>
             <div class="card-block table-border-style">
                 <div class="table-responsive">
-                    <table class="table table-hover">
+                    <table class="table table-hover table-inverse">
                         <thead>
                             <tr>
                                 <th>Date de livraison</th>

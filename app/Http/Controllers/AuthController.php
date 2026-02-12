@@ -6,9 +6,13 @@ use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 
 use App\Models\User;
 use App\Models\Admin;
+use App\Mail\ResetPassword;
+use DB;
+use Cookie;
 
 class AuthController extends Controller
 {
@@ -34,6 +38,19 @@ class AuthController extends Controller
                 if(Auth::guard('web')->attempt(['login' => $request->login, 'password' => $request->password, ])) 
                 {
                     //dd('ici');
+                    //VOIR SI IL A COCHé LA CASE REMEMBER
+                    if($request->has('rememberuser'))
+                    {
+                        //dd('ici');
+                        Cookie::queue('loginuser', $request->login, 1440);
+                        Cookie::queue('pwduser', $request->password, 1440);
+                    }
+                    else
+                    {
+                        //dd('la');
+                        Cookie::queue('loginuser', $request->login, -1440);
+                        Cookie::queue('pwduser', $request->password, -1440);
+                    }
                     $request->session()->regenerate();//regeneger la session
 
                     return redirect()->route('start');
@@ -81,6 +98,50 @@ class AuthController extends Controller
 
         }
        
+    }
+
+    public function ResetAdminPass(Request $request)
+    {
+        if(Admin::where('email', $request->email)->count() != 0) 
+        {
+            $mdp = rand(0, 1234567);
+            $user_password = Hash::make($mdp);
+            $affected = DB::table('admins')->where('email', $request->email)
+            ->update([
+                'password' => $user_password
+            ]);
+            
+            $data = ['pass' => $mdp];
+            //dd($data['mdp']);
+            Mail::to($request->email)->send(new ResetPassword($data));
+
+            return back()->with('success', 'Un mail vous a été envoyé à l\'adresse '.$request->email.'. Consultez votre messagerie');
+        }
+        else
+        {
+            return back()->with('error', 'Email incorrect');
+        }
+    }
+
+    public function ResetUserPass(Request $request)
+    {
+        if(User::where('user_tel', $request->tel)->count() != 0) 
+        {
+            $mdp = rand(0, 1234567);
+            $user_password = Hash::make($mdp);
+            $affected = DB::table('users')->where('user_tel', $request->tel)
+            ->update([
+                'password' => $user_password
+            ]);
+            //$data = ['mdp' => $mdp];
+           // Mail::to($user->login)->send(new ResetPassword($data));
+
+            return back()->with('rst', $mdp);
+        }
+        else
+        {
+            return back()->with('error', 'Numéro de téléphone incorrect');
+        }
     }
 
     public function Logout(Request $request)

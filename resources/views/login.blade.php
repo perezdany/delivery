@@ -88,25 +88,45 @@
                                 </p>
                                 <hr/>
                                 <div class="input-group">
-                                    <input type="text" class="form-control" placeholder="Pseudo ex: alain" name="login">
+                                    <input type="text" class="form-control" 
+                                    placeholder="Pseudo ex: alain" name="login"
+                                    @if(Cookie::has('loginuser'))
+                                        value="{{Cookie::get('loginuser')}}"
+                                    @else
+
+                                    @endif
+                                    >
                                     <span class="md-line"></span>
                                 </div>
                                 <div class="input-group">
-                                    <input type="password" class="form-control" placeholder="Mot de passe" name="password">
+                                    
+                                    <input type="password" class="form-control" placeholder="Mot de passe" name="password"
+                                    @if(Cookie::has('pwduser'))
+                                        value="{{Cookie::get('pwduser')}}"
+                                    @else
+
+                                    @endif
+                                    >
                                     <span class="md-line"></span>
                                 </div>
                                 <div class="row m-t-25 text-left">
                                     <div class="col-sm-7 col-xs-12">
                                         <div class="checkbox-fade fade-in-primary">
                                             <label>
-                                                <input type="checkbox" value="">
+                                                <input type="checkbox" value="" name="rememberuser"
+                                                @if(Cookie::has('loginuser'))
+                                                    checked
+                                                @else
+                                                
+                                                @endif
+                                                >
                                                 <span class="cr"><i class="cr-icon icofont icofont-ui-check txt-primary"></i></span>
                                                 <span class="text-inverse">Se souvenir de moi</span>
                                             </label>
                                         </div>
                                     </div>
                                     <div class="col-sm-5 col-xs-12 forgot-phone text-right">
-                                        <a href="auth-reset-password.html" class="text-right f-w-600 text-inverse"> Mot de passe oublié?</a>
+                                        <a href="user-reset-password" class="text-right f-w-600 text-inverse"> Mot de passe oublié?</a>
                                     </div>
                                 </div>
                                 <div class="row m-t-25 text-left">
